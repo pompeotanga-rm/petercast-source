@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  I link inviati via Google Cast in rete locale sono quasi sempre http:// (NAS, Jellyfin, Home Assistant, server
+  di test): da Android 9 il traffico HTTP in chiaro è bloccato per default e MediaPlayer fallirebbe.
+  Il mirroring PeterCast usa socket TCP propri e non è influenzato da questa impostazione.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

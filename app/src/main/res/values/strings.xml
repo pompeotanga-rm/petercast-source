@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PeterCast</string>
+    <string name="restart">Riavvia ricevitore</string>
+    <string name="show_stats">Mostra statistiche</string>
+    <string name="hide_stats">Nascondi statistiche</string>
+    <string name="restarting">Ricevitore riavviato</string>
+    <string name="disconnected">Sender disconnesso</string>
+    <string name="press_back_again">Premi di nuovo Indietro per uscire</string>
+    <string name="hint">Android: PeterCast Sender + PIN · Mac/iPhone: Centro di Controllo → Duplica schermo → PeterCast · Durante il mirroring: OK = statistiche · Indietro = disconnetti</string>
+    <string name="pin_label">%1$s</string>
+    <string name="pin_description">Codice PIN da inserire nel dispositivo che trasmette</string>
+    <string name="surface_description">Schermo trasmesso dal dispositivo collegato</string>
+    <string name="about">Info e licenze</string>
+    <string name="about_title">PeterCast %1$s</string>
+    <string name="about_body">Ricevitore di mirroring per la rete locale. Il flusso arriva solo dai dispositivi che conoscono il PIN mostrato sullo schermo. L\'app non raccoglie dati personali, non usa pubblicità né analisi e non si collega a Internet: lo stream resta nella tua rete locale. Il flusso non è cifrato: usa l\'app solo su una rete locale fidata (in azienda, una VLAN dedicata). I contenuti protetti da DRM/HDCP (es. servizi di streaming in abbonamento) non possono essere trasmessi.</string>
+    <string name="revoke_devices">Revoca dispositivi abbinati (%1$d)</string>
+    <string name="qr_description">QR code per scaricare PeterCast Sender sul telefono</string>
+    <string name="qr_label">App per telefoni Android\n%1$s</string>
+    <string name="airplay_pin_label">%1$s</string>
+    <string name="pin_caption">PIN per i telefoni</string>
+    <string name="pin_caption_airplay">Codice per il Mac / iPhone</string>
+    <string name="tile_android">Android</string>
+    <string name="tile_android_hint">App PeterCast + PIN</string>
+    <string name="tile_apple">Mac · iPhone</string>
+    <string name="tile_apple_hint">Duplica schermo</string>
+    <string name="tile_cast">Google Cast</string>
+    <string name="tile_cast_hint">Link video</string>
+    <string name="qr_hint">inquadrami!</string>
+    <string name="connected_title">Collegato!</string>
+    <string name="connected_hint">INDIETRO sul telecomando per scollegare</string>
+</resources>

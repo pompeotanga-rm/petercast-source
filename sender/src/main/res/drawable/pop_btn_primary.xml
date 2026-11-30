@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Trasmetti!": rosso pieno, contorno spesso, ombra netta; premuto si abbassa sull'ombra. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <inset android:insetLeft="5dp" android:insetTop="5dp">
+            <shape android:shape="rectangle"><solid android:color="@color/pop_red" /><stroke android:width="3.5dp" android:color="@color/pop_ink" /><corners android:radius="18dp" /></shape>
+        </inset>
+    </item>
+    <item>
+        <layer-list>
+            <item android:left="5dp" android:top="5dp"><shape android:shape="rectangle"><solid android:color="@color/pop_shadow" /><corners android:radius="18dp" /></shape></item>
+            <item android:right="5dp" android:bottom="5dp"><shape android:shape="rectangle"><solid android:color="@color/pop_red" /><stroke android:width="3.5dp" android:color="@color/pop_ink" /><corners android:radius="18dp" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

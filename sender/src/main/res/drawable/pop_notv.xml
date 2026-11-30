@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/make_pop_art.py: non modificare a mano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="290dp" android:height="172dp"
+    android:viewportWidth="290" android:viewportHeight="172">
+    <group android:translateX="-40" android:translateY="-20">
+        <path android:pathData="M109,40 H237 Q251,40 251,54 V130 Q251,144 237,144 H109 Q95,144 95,130 V54 Q95,40 109,40 Z" android:fillColor="#FFFFFFFF" android:strokeColor="#FF111111" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M117,54 H229 Q235,54 235,60 V124 Q235,130 229,130 H117 Q111,130 111,124 V60 Q111,54 117,54 Z" android:fillColor="#FFFFF1A6" android:strokeColor="#FF111111" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M133,144 L123,166 M213,144 L223,166" android:strokeColor="#FF111111" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M70,40 L56,30 M66,90 H48 M290,40 L304,30 M294,90 H312" android:strokeColor="#FF111111" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M160,80 C160,62 188,62 188,80 C188,94 174,94 174,108 M174,124 L174,125" android:strokeColor="#FF111111" android:strokeWidth="15" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M160,80 C160,62 188,62 188,80 C188,94 174,94 174,108 M174,124 L174,125" android:strokeColor="#FFFF453A" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

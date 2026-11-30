@@ -1,0 +1,2 @@
+UxPlay v1.73.7 (df67c212a433cf6dda3676dd40c097900d24e645) lib/ senza mdnsd
+libplist 2.8.1 (0495b5243f6a7bcfca06420b410aef36be6e4907) src C + libcnary

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grafica "Pop": giallo chiaro, contorni neri spessi, rosso e blu pieni (sempre, anche di sera). -->
+<resources>
+    <color name="pop_bg">#FFFFF1A6</color>
+    <color name="pop_ink">#FF111111</color>
+    <color name="pop_text">#FF111111</color>
+    <color name="pop_muted">#FF3A3A3C</color>
+    <color name="pop_card">#FFFFFFFF</color>
+    <color name="pop_shadow">#FF111111</color>
+    <color name="pop_red">#FFFF453A</color>
+    <color name="pop_red_text">#FFD12A1F</color>
+    <color name="pop_blue">#FF0A84FF</color>
+    <color name="pop_white">#FFFFFFFF</color>
+    <color name="pop_qr_text">#FF111111</color>
+    <color name="pop_btn">#FFFFFFFF</color>
+    <color name="pop_btn_text">#FF111111</color>
+    <color name="pop_btn_focus">#FF111111</color>
+    <color name="pop_btn_focus_text">#FFFFF1A6</color>
+    <color name="pop_focus_shadow">#FFFF453A</color>
+    <color name="success">#FF30D158</color>
+    <!-- nomi usati dal codice esistente -->
+    <color name="accent">@color/pop_blue</color>
+    <color name="label">@color/pop_text</color>
+    <color name="label_secondary">@color/pop_muted</color>
+</resources>

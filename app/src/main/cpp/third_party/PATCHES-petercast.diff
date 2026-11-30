@@ -1,0 +1,111 @@
+--- a/lib/raop_handlers.h
++++ b/lib/raop_handlers.h
+@@ -18,6 +18,8 @@
+ /* This file should be only included from raop.c as it defines static handler
+  * functions and depends on raop internals */
+ 
++/* PETERCAST: definita in airplay_core.c */
++extern int petercast_pin_attempt_allowed(void);
+ #include "dnssdint.h"
+ #include "utils.h"
+ #include <ctype.h>
+@@ -254,6 +256,12 @@
+                           char **response_data, int *response_datalen) {
+     raop_t *raop = conn->raop;
+     logger_log(raop->logger, LOGGER_INFO, "client sent PAIR-PIN-START request");
++    /* PETERCAST PATCH 1: limite ai tentativi di abbinamento (forza bruta sul PIN a 4 cifre). */
++    if (!petercast_pin_attempt_allowed()) {
++        logger_log(raop->logger, LOGGER_ERR, "PAIR-PIN-START rifiutato: troppi tentativi, abbinamento bloccato");
++        if (raop->pin < 10000) raop->pin = 0;
++        return;
++    }
+     int pin_4 = 0;
+     if (raop->pin > 9999) {
+         pin_4 = raop->pin % 10000;
+@@ -326,6 +334,14 @@
+         method = NULL;
+         plist_get_string_val(req_user_node, &user);
+         logger_log(raop->logger, LOGGER_INFO, "pair-setup-pin:  device_id = %s", user);
++        /* PETERCAST PATCH 2: senza un PAIR-PIN-START valido (PIN casuale mai mostrato sullo schermo)
++         * raop->pin vale 0 e il PIN usato sarebbe "0000": un client potrebbe abbinarsi senza vedere la TV. */
++        if (raop->pin == 0) {
++            logger_log(raop->logger, LOGGER_ERR, "pair-setup-pin senza PIN mostrato a schermo: rifiutato");
++            plist_mem_free(user);
++            plist_free(req_root_node);
++            goto authentication_failed;
++        }
+         snprintf(pin, 6, "%04u", raop->pin % 10000);
+         if (raop->pin < 10000) {
+             raop->pin = 0;
+@@ -358,7 +374,9 @@
+         uint64_t client_proof_len = 0;
+         plist_get_data_val(req_pk_node, &client_pk, &client_pk_len); 
+         plist_get_data_val(req_proof_node, &client_proof, &client_proof_len);
+-        if (client_proof_len != sizeof(proof)) {
++        /* PETERCAST PATCH 4: la prova M e' un digest SHA-1 (20 byte): alcuni client la inviano cosi', altri in un
++         * campo da 64 byte riempito di zeri. */
++        if (client_proof_len != 20 && client_proof_len != sizeof(proof)) {
+             logger_log(raop->logger, LOGGER_ERR, "Client Authentication Failure (client_proof_len %d invalid)", (int) client_proof_len);
+             goto authentication_failed;
+         }
+@@ -367,7 +385,7 @@
+             logger_log(raop->logger, LOGGER_DEBUG, "client SRP6a proof <M> :\n%s", str);	    
+             free (str);
+         }
+-        memcpy(proof, client_proof, sizeof(proof));
++        memcpy(proof, client_proof, client_proof_len);
+         free (client_proof);
+         int ret = srp_validate_proof(conn->session, raop->pairing, (const unsigned char *) client_pk,
+                                      (int) client_pk_len, proof, (int) client_proof_len, (int) sizeof(proof));
+--- a/lib/pairing.c
++++ b/lib/pairing.c
+@@ -530,14 +530,23 @@
+                                        (const unsigned char **) &srp_s, &len_s,
+                                        (const unsigned char **) &srp_v, &len_v,
+                                        NULL, NULL);
+-    if (len_s != SRP_SALT_SIZE || len_v != SRP_VERIFIER_SIZE) {
++    /* PETERCAST PATCH 3: BN_num_bytes() omette gli zeri iniziali, quindi sale o verificatore possono risultare
++     * 1+ byte piu' corti (circa 1 volta su 128): l'abbinamento falliva a caso. Valori allineati a destra e
++     * riempiti di zeri fino alla lunghezza fissa, come previsto da SRP. */
++    if (!srp_s || !srp_v || len_s <= 0 || len_v <= 0 || len_s > SRP_SALT_SIZE || len_v > SRP_VERIFIER_SIZE) {
++        free(srp_s);
++        free(srp_v);
+         return -3;
+     }
+ 
+-    memcpy(session->srp->salt, srp_s, SRP_SALT_SIZE);
+-    memcpy(session->srp->verifier, srp_v, SRP_VERIFIER_SIZE);
++    memset(session->srp->salt, 0, SRP_SALT_SIZE);
++    memset(session->srp->verifier, 0, SRP_VERIFIER_SIZE);
++    memcpy(session->srp->salt + (SRP_SALT_SIZE - len_s), srp_s, len_s);
++    memcpy(session->srp->verifier + (SRP_VERIFIER_SIZE - len_v), srp_v, len_v);
+ 
+-    *salt = (char *) session->srp->salt;
++    /* Al client va il sale nella forma minima, identica ai byte con cui il server calcola x = H(s | H(I:P))
++     * (il server rilegge il sale come numero, quindi senza zeri iniziali). */
++    *salt = (char *) session->srp->salt + (SRP_SALT_SIZE - len_s);
+     *len_salt = len_s;
+ 
+     srp_create_server_ephemeral_key(SRP_SHA, SRP_NG,
+@@ -545,6 +554,8 @@
+                                     srp_b, len_b,
+                                     (const unsigned char **) &srp_B, &len_B,
+                                     NULL, NULL, 1);
++    free(srp_s);  /* PETERCAST: prima non venivano mai liberati */
++    free(srp_v);
+ 
+     *pk = (char *) srp_B;
+     *len_pk = len_B;
+--- a/lib/srp.c
++++ b/lib/srp.c
+@@ -646,7 +646,9 @@
+     init_random(); /* Only happens once */
+ 
+ #ifdef APPLE_VARIANT  //use a 16 byte salt
+-    BN_rand(s, 128, -1, 0);
++    /* PETERCAST PATCH 3a: top=0 (bit piu' significativo a 1) -> il sale ha SEMPRE 16 byte. Con top=-1 circa
++     * 1 sale su 256 iniziava con 0x00, BN_num_bytes() dava 15 byte e l'abbinamento falliva. */
++    BN_rand(s, 128, 0, 0);
+ #else
+     BN_rand(s, 32, -1, 0);
+ #endif    

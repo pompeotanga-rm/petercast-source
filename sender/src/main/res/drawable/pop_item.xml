@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voce di elenco (TV trovate): quella scelta ha contorno pieno e ombra netta. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/pop_card_selected" android:state_activated="true" />
+    <item android:drawable="@drawable/pop_card_selected" android:state_pressed="true" />
+    <item android:drawable="@drawable/pop_card_plain" />
+</selector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/make_pop_art.py: non modificare a mano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="324dp" android:height="178dp"
+    android:viewportWidth="324" android:viewportHeight="178">
+    <group android:translateX="4" android:translateY="0">
+        <path android:pathData="M26,52 H60 Q72,52 72,64 V144 Q72,156 60,156 H26 Q14,156 14,144 V64 Q14,52 26,52 Z" android:fillColor="#FFFF453A" android:strokeColor="#FF111111" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M28,66 H58 Q62,66 62,70 V128 Q62,132 58,132 H28 Q24,132 24,128 V70 Q24,66 28,66 Z" android:fillColor="#FFFFFFFF" android:strokeColor="#FF111111" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M38,144 H48" android:strokeColor="#FF111111" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M186,14 L204,36 M232,14 L214,36" android:strokeColor="#FF111111" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M146,36 H274 Q288,36 288,50 V126 Q288,140 274,140 H146 Q132,140 132,126 V50 Q132,36 146,36 Z" android:fillColor="#FF0A84FF" android:strokeColor="#FF111111" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M154,50 H266 Q272,50 272,56 V120 Q272,126 266,126 H154 Q148,126 148,120 V56 Q148,50 154,50 Z" android:fillColor="#FFFFFFFF" android:strokeColor="#FF111111" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M200,74 L228,88 L200,102 Z" android:fillColor="#FFFF453A" android:strokeColor="#FF111111" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M170,140 L160,160 M250,140 L260,160 M150,162 H270" android:strokeColor="#FF111111" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

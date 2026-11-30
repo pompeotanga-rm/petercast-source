@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulsante "pop": con il focus del telecomando diventa pieno e si alza con un'ombra rossa netta. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <layer-list>
+            <item android:left="6dp" android:top="6dp"><shape android:shape="rectangle"><solid android:color="@color/pop_focus_shadow" /><corners android:radius="999dp" /></shape></item>
+            <item android:right="6dp" android:bottom="6dp"><shape android:shape="rectangle"><solid android:color="@color/pop_btn_focus" /><stroke android:width="3dp" android:color="@color/pop_ink" /><corners android:radius="999dp" /></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:left="6dp" android:top="6dp"><shape android:shape="rectangle"><solid android:color="@color/pop_focus_shadow" /><corners android:radius="999dp" /></shape></item>
+            <item android:right="6dp" android:bottom="6dp"><shape android:shape="rectangle"><solid android:color="@color/pop_btn_focus" /><stroke android:width="3dp" android:color="@color/pop_ink" /><corners android:radius="999dp" /></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp"><shape android:shape="rectangle"><solid android:color="@color/pop_btn" /><stroke android:width="3dp" android:color="@color/pop_ink" /><corners android:radius="999dp" /></shape></item>
+        </layer-list>
+    </item>
+</selector>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PeterCast Sender</string>
+    <string name="channel_name">Trasmissione schermo</string>
+    <string name="receivers">Su quale TV?</string>
+    <string name="searching">Ricerca in corso… Se il televisore non compare, inserisci il suo indirizzo IP.</string>
+    <string name="host_hint">es. 192.168.1.50</string>
+    <string name="port_hint">Porta</string>
+    <string name="pin_hint">6 cifre dalla TV</string>
+    <string name="start">Trasmetti!</string>
+    <string name="stop">Interrompi</string>
+    <string name="idle_hint">Apri PeterCast sulla Fire TV, scegli il televisore e inserisci il PIN.</string>
+    <string name="frames">Video: %1$d frame · Audio: %2$d frame</string>
+    <string name="err_no_host">Scegli un ricevitore dall\'elenco o inserisci un indirizzo IP.</string>
+    <string name="err_pin">Il PIN deve avere 6 cifre.</string>
+    <string name="err_capture_denied">Senza il permesso di cattura dello schermo non è possibile trasmettere.</string>
+    <string name="notice">Lo schermo e l\'audio delle app vengono inviati solo al televisore scelto, nella rete locale, senza cifratura: usa una rete fidata. Le app con contenuti protetti (DRM) appaiono nere. Il microfono non viene mai usato.</string>
+    <string name="quality">Qualità</string>
+    <string name="paired_hint">Già abbinato: il PIN non serve</string>
+    <string name="paired_tag">abbinato</string>
+    <string name="tile_label">PeterCast</string>
+    <string name="tile_casting">In trasmissione</string>
+    <string name="quick_no_receiver">Prima abbina un televisore dall\'app PeterCast Sender.</string>
+    <string name="quick_searching">Ricerca di %1$s…</string>
+    <string name="install_tv">Installa / aggiorna PeterCast sulla Fire TV</string>
+    <string name="install_title">Installa PeterCast sulla Fire TV</string>
+    <string name="install_help">Una volta sola, sulla Fire TV: Impostazioni → La mia Fire TV → Informazioni, premi 7 volte sul nome del dispositivo; poi in Opzioni sviluppatore attiva «Debug ADB». Telefono e TV devono essere sulla stessa rete Wi-Fi.</string>
+    <string name="install_searching">Ricerca delle Fire TV nella rete…</string>
+    <string name="install_none">Nessuna Fire TV pronta. Accendi la TV (in standby non risponde) e controlla che «Debug ADB» sia attivo oppure inserisci l\'IP (TV: Impostazioni → La mia Fire TV → Informazioni → Rete).</string>
+    <string name="install_ip_hint">IP della Fire TV (facoltativo)</string>
+    <string name="install_add">Aggiungi</string>
+    <string name="install_forget">Dimentica l\'autorizzazione di questo telefono</string>
+    <string name="brand">PeterCast</string>
+    <string name="searching_title">Cerco le TV…</string>
+    <string name="empty_title">Nessuna TV trovata</string>
+    <string name="empty_steps">1. Accendi la Fire TV e apri PeterCast\n2. Telefono e TV sulla stessa rete Wi-Fi\n3. Oppure scrivi qui sotto l\'indirizzo che vedi sulla TV</string>
+    <string name="host_label">Indirizzo della TV (se non compare)</string>
+    <string name="pin_label">PIN (solo la prima volta)</string>
+    <string name="stop_short">STOP</string>
+    <string name="casting_hint">Usa pure il telefono: ruotalo per i video\ne l\'immagine riempie la TV</string>
+    <string name="cast_live">IN TRASMISSIONE · %1$s</string>
+    <string name="cast_reconnecting">COLLEGAMENTO IN CORSO…</string>
+    <string name="cast_audio_on">Audio attivo</string>
+    <string name="cast_audio_off">Solo video</string>
+</resources>

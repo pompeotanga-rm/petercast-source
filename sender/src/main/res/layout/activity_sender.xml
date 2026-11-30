@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grafica "Pop" del Sender (sempre gialla). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pop_bg">
+
+    <!-- ===================== Scelta della TV e avvio ===================== -->
+    <ScrollView
+        android:id="@+id/form_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sender" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:fontFamily="@font/archivo_black"
+                    android:text="@string/brand"
+                    android:textColor="@color/pop_text"
+                    android:textSize="26sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/PopSection"
+                android:layout_marginTop="20dp"
+                android:text="@string/receivers" />
+
+            <!-- nessuna TV trovata: disegno e tre passi -->
+            <LinearLayout
+                android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="240dp"
+                    android:layout_height="142dp"
+                    android:layout_gravity="center_horizontal"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/pop_notv" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/archivo_black"
+                    android:id="@+id/empty_title"
+                    android:text="@string/searching_title"
+                    android:textColor="@color/pop_text"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/empty_steps"
+                    android:textColor="@color/pop_text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/receivers"
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:layout_marginTop="4dp"
+                android:choiceMode="singleChoice"
+                android:divider="@null"
+                android:dividerHeight="8dp"
+                android:listSelector="@android:color/transparent" />
+
+            <TextView
+                style="@style/PopLabel"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/host"
+                android:text="@string/host_label" />
+
+            <EditText
+                android:id="@+id/host"
+                style="@style/PopField"
+                android:autofillHints="none"
+                android:hint="@string/host_hint"
+                android:inputType="text" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/PopLabel"
+                        android:labelFor="@id/pin"
+                        android:text="@string/pin_label" />
+
+                    <EditText
+                        android:id="@+id/pin"
+                        style="@style/PopField"
+                        android:autofillHints="none"
+                        android:hint="@string/pin_hint"
+                        android:inputType="numberPassword"
+                        android:letterSpacing="0.2"
+                        android:maxLength="6"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/PopLabel"
+                        android:labelFor="@id/port"
+                        android:text="@string/port_hint" />
+
+                    <EditText
+                        android:id="@+id/port"
+                        style="@style/PopField"
+                        android:autofillHints="none"
+                        android:inputType="number"
+                        android:text="7250" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/PopSection"
+                android:layout_marginTop="16dp"
+                android:text="@string/quality" />
+
+            <Spinner
+                android:id="@+id/quality"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pop_field"
+                android:minHeight="50dp"
+                android:popupBackground="@color/pop_card" />
+
+            <!-- disegno animato telefono -> TV -->
+            <FrameLayout
+                android:layout_width="260dp"
+                android:layout_height="143dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
+                android:importantForAccessibility="noHideDescendants">
+                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_base" />
+                <ImageView android:id="@+id/form_wave1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_wave1" />
+                <ImageView android:id="@+id/form_wave2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_wave2" />
+                <ImageView android:id="@+id/form_wave3" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_wave3" />
+                <ImageView android:id="@+id/form_rays" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_rays" />
+            </FrameLayout>
+
+            <Button
+                android:id="@+id/start"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/pop_btn_primary"
+                android:fontFamily="@font/archivo_black"
+                android:minHeight="66dp"
+                android:paddingBottom="5dp"
+                android:stateListAnimator="@null"
+                android:text="@string/start"
+                android:textAllCaps="false"
+                android:textColor="@color/pop_white"
+                android:textSize="21sp" />
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/pop_text"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/install_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/pop_btn_secondary"
+                android:fontFamily="sans-serif-medium"
+                android:minHeight="52dp"
+                android:stateListAnimator="@null"
+                android:text="@string/install_tv"
+                android:textAllCaps="false"
+                android:textColor="@color/pop_text"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/notice"
+                android:textColor="@color/pop_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===================== In trasmissione ===================== -->
+    <LinearLayout
+        android:id="@+id/casting_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/pop_bg"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_sender" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/archivo_black"
+                android:text="@string/brand"
+                android:textColor="@color/pop_text"
+                android:textSize="26sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/pop_card"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/cast_dot"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/pop_dot" />
+
+                <TextView
+                    android:id="@+id/cast_live"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/pop_red_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/cast_target"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/archivo_black"
+                android:textColor="@color/pop_text"
+                android:textSize="24sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/cast_quality" style="@style/PopChip" />
+                <TextView android:id="@+id/cast_audio" style="@style/PopChip" android:layout_marginStart="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="300dp"
+            android:layout_height="165dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="22dp"
+            android:importantForAccessibility="noHideDescendants">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_base" />
+            <ImageView android:id="@+id/cast_wave1" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_wave1" />
+            <ImageView android:id="@+id/cast_wave2" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_wave2" />
+            <ImageView android:id="@+id/cast_wave3" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_wave3" />
+            <ImageView android:id="@+id/cast_rays" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/pop_art_rays" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/cast_stop"
+            android:layout_width="134dp"
+            android:layout_height="134dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/pop_stop"
+            android:contentDescription="@string/stop"
+            android:fontFamily="@font/archivo_black"
+            android:paddingEnd="6dp"
+            android:paddingBottom="6dp"
+            android:stateListAnimator="@null"
+            android:text="@string/stop_short"
+            android:textColor="@color/pop_btn_focus_text"
+            android:textSize="24sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="@string/casting_hint"
+            android:textColor="@color/pop_text"
+            android:textSize="14sp" />
+    </LinearLayout>
+</FrameLayout>

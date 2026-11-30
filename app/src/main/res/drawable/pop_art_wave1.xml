@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/make_pop_art.py: non modificare a mano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="324dp" android:height="178dp"
+    android:viewportWidth="324" android:viewportHeight="178">
+    <group android:translateX="4" android:translateY="0">
+        <path android:pathData="M84,92 C94,100 94,116 84,124" android:strokeColor="#FF111111" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

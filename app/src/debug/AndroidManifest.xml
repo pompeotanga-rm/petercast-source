@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo build di debug/test: permette al servizio di riportare l'app in primo piano su Fire OS 8
+     (concesso via "adb shell appops set ... SYSTEM_ALERT_WINDOW allow"). Escluso dalla release Appstore:
+     "mostra sopra altre app" è un permesso sensibile non necessario all'utente finale. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+</manifest>
