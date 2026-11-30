@@ -22,8 +22,8 @@ android {
         // Fire tablet Fire OS 8 = API 30; Pixel e smartphone Android 10+.
         minSdk = 29
         targetSdk = 34
-        versionCode = 5
-        versionName = "0.4.0-rc1"
+        versionCode = 6
+        versionName = "0.4.0-rc2"
     }
 
     buildFeatures { buildConfig = true }

@@ -71,6 +71,7 @@ object PeterCastProtocol {
         val j = try { JSONObject(String(payload, Charsets.UTF_8)) } catch (_: Exception) { JSONObject() }
         val code = j.optString("code", "unknown")
         val text = when (code) {
+            "closed" -> "Trasmissione chiusa dal televisore."
             "auth" -> "PIN errato: controlla il codice a 6 cifre mostrato sul televisore."
             "rate_limited" -> "Troppi tentativi: il televisore ha sospeso l'accoppiamento. Attendi qualche minuto e usa il nuovo PIN."
             "bad_hello" -> "Ricevitore incompatibile o parametri non supportati (${j.optString("message")})."

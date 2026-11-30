@@ -16,6 +16,7 @@ private const val TAG = "PeterCast/Download"
 /**
  * Mini server HTTP che consegna al telefono l'app PeterCast Sender inclusa nell'APK del
  * ricevitore (asset "sender.apk"), così basta inquadrare il QR code mostrato sulla TV.
+ * La build per lo store non può contenere un APK: lì il QR porta a [PUBLIC_URL].
  *
  * Superficie minima: solo GET di "/" (pagina con il pulsante), "/petercast-sender.apk" e "/status.json"
  * (stato del Debug ADB della TV, letto dal Sender per spiegare perche' l'installazione non riesce);
@@ -26,6 +27,9 @@ class SenderDownloadServer(private val context: Context, private val port: Int =
         const val DEFAULT_PORT = 7251
         const val ASSET = "sender.apk"
         const val APK_PATH = "/petercast-sender.apk"
+        /** Ogni release pubblica deve allegare il Sender con questo nome, altrimenti il link si rompe. */
+        const val PUBLIC_URL =
+            "https://github.com/pompeotanga-rm/petercast-source/releases/latest/download/PeterCast-Sender.apk"
         private const val MAX_CONCURRENT = 4
 
         /** true se l'APK del sender è stato incluso in fase di build (proprietà Gradle embedSender). */

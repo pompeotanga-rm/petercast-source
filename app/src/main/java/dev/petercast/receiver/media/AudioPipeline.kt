@@ -127,8 +127,6 @@ class AudioPipeline(private val clock: AvClock, private val stats: Stats) {
                     } else {
                         stats.audioDropped.incrementAndGet()
                     }
-                } else if (playing) {
-                    stats.audioUnderruns.incrementAndGet()
                 }
 
                 var outIdx = c.dequeueOutputBuffer(info, 0)
@@ -174,6 +172,8 @@ class AudioPipeline(private val clock: AvClock, private val stats: Stats) {
                 val now = clock.nowUs()
                 if (playing && basePtsUs != Long.MIN_VALUE && now - lastClockUpdateUs > 100_000) {
                     lastClockUpdateUs = now
+                    // Conteggio di Android: solo i vuoti veri in uscita, non i normali intervalli tra due pacchetti.
+                    stats.audioUnderruns.set(track!!.underrunCount.toLong())
                     if (track!!.getTimestamp(ts)) {
                         val playedPts = basePtsUs + ts.framePosition * 1_000_000L / sampleRate
                         clock.updateFromAudio(playedPts, ts.nanoTime / 1000)

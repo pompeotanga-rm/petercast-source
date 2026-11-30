@@ -1,6 +1,5 @@
 package dev.petercast.receiver
 
-import io.nayuki.qrcodegen.QrCode
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ComponentName
@@ -20,8 +19,13 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ScrollView
+import android.widget.TableLayout
+import android.widget.TableRow
 import android.widget.TextView
 import android.widget.Toast
+import dev.petercast.receiver.net.SenderDownloadServer
+import dev.petercast.receiver.util.Stats
+import io.nayuki.qrcodegen.QrCode
 
 /**
  * UI TV in grafica "Pop" (sempre gialla), interamente navigabile con D-pad:
@@ -41,7 +45,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, ReceiverService.StatusL
     private lateinit var qrLabel: TextView
     private var qrUrl: String? = null
     private lateinit var btnAbout: Button
-    private lateinit var statsText: TextView
+    private lateinit var statsTable: TableLayout
     private lateinit var btnRestart: Button
     private lateinit var btnStats: Button
     private lateinit var pinCaption: TextView
@@ -55,6 +59,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, ReceiverService.StatusL
     private var service: ReceiverService? = null
     private var surfaceReady = false
     private var statsVisible = false
+    private var lastStatus: ReceiverService.Status? = null
     private var connected = false
     private var lastBackMs = 0L
     private var videoW = 16
@@ -63,7 +68,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, ReceiverService.StatusL
 
     private val statsTicker = object : Runnable {
         override fun run() {
-            service?.let { if (statsVisible) statsText.text = it.stats.snapshot() }
+            service?.let { if (statsVisible) showStats(it.stats) }
             main.postDelayed(this, 1000)
         }
     }
@@ -94,7 +99,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, ReceiverService.StatusL
         qrImage = findViewById(R.id.qr)
         qrLabel = findViewById(R.id.qr_label)
         btnAbout = findViewById(R.id.btn_about)
-        statsText = findViewById(R.id.stats)
+        statsTable = findViewById(R.id.stats)
         btnRestart = findViewById(R.id.btn_restart)
         btnStats = findViewById(R.id.btn_stats)
         pinCaption = findViewById(R.id.pin_caption)
@@ -165,6 +170,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, ReceiverService.StatusL
     // ---------- Stato dal servizio ----------
 
     override fun onStatus(status: ReceiverService.Status) {
+        lastStatus = status
         val wasConnected = connected
         connected = status.state == ReceiverService.State.CONNECTED
         if (wasConnected && !connected) clearVideo()
@@ -188,7 +194,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, ReceiverService.StatusL
         if (connected && status.videoWidth > 0) onVideoSize(status.videoWidth, status.videoHeight)
     }
 
-    override fun onVideoSize(width: Int, height: Int) {
+    private fun onVideoSize(width: Int, height: Int) {
         if (width <= 0 || height <= 0) return
         videoW = width
         videoH = height
@@ -301,16 +307,39 @@ class MainActivity : Activity(), SurfaceHolder.Callback, ReceiverService.StatusL
             for (dy in 0 until scale) for (dx in 0 until scale) bmp.setPixel(x * scale + dx, y * scale + dy, c)
         }
         qrImage.setImageBitmap(bmp)
-        qrLabel.text = getString(R.string.qr_label, url)
+        // L'indirizzo pubblico non sta nella scheda: lo legge il telefono dal QR.
+        val shownSource = if (url == SenderDownloadServer.PUBLIC_URL) getString(R.string.qr_public_source) else url
+        qrLabel.text = getString(R.string.qr_label, shownSource)
         qrImage.visibility = View.VISIBLE
         qrLabel.visibility = View.VISIBLE
         qrCard.visibility = View.VISIBLE
         qrHint.visibility = View.VISIBLE
     }
 
+    private fun showStats(stats: Stats) {
+        val session = lastStatus?.takeIf { it.state == ReceiverService.State.CONNECTED }
+        val resolution = session?.takeIf { it.videoWidth > 0 }?.let { "${it.videoWidth}×${it.videoHeight}" } ?: "-"
+        val version = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · build ${BuildConfig.BUILT_AT}"
+        val rows = listOf("Versione" to version, "Sorgente" to (session?.peer ?: "-")) + stats.rows(resolution)
+        rows.forEachIndexed { index, (label, value) ->
+            val row = statsTable.getChildAt(index) as TableRow? ?: addStatsRow(label)
+            val cell = row.getChildAt(1) as TextView
+            // Riscrivere testi identici genera eventi continui: uiautomator (preflight) non trova mai la schermata ferma.
+            if (cell.text.toString() != value) cell.text = value
+        }
+    }
+
+    private fun addStatsRow(label: String): TableRow {
+        val row = layoutInflater.inflate(R.layout.stats_row, statsTable, false) as TableRow
+        (row.getChildAt(0) as TextView).text = label
+        statsTable.addView(row)
+        return row
+    }
+
     private fun toggleStats() {
         statsVisible = !statsVisible
-        statsText.visibility = if (statsVisible) View.VISIBLE else View.GONE
+        statsTable.visibility = if (statsVisible) View.VISIBLE else View.GONE
+        if (statsVisible) service?.let { showStats(it.stats) }
         btnStats.setText(if (statsVisible) R.string.hide_stats else R.string.show_stats)
     }
 

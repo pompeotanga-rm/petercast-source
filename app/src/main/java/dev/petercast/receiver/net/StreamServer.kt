@@ -51,6 +51,7 @@ class StreamServer(
         const val SESSION_TIMEOUT_MS = 6000
         const val MAX_PENDING_TOTAL = 16
         const val MAX_PENDING_PER_IP = 4
+        private const val DISMISS_LINGER_MS = 200L
         const val MAX_UNKNOWN_PACKETS = 16
     }
 
@@ -99,7 +100,7 @@ class StreamServer(
     }
 
     fun disconnectCurrent() {
-        current?.close("disconnesso dall'utente")
+        current?.dismiss("disconnesso dall'utente")
     }
 
     private fun acceptLoop(ss: ServerSocket) {
@@ -163,9 +164,19 @@ class StreamServer(
         /** Errore inviato in modo sincrono prima della chiusura (il writer verrebbe chiuso subito). */
         private fun sendErrorNow(code: String, msg: String) {
             try {
-                val p = JSONObject().put("code", code).put("message", msg).toString().toByteArray(Charsets.UTF_8)
-                socket.getOutputStream().write(encodePacket(Protocol.T_ERROR, 0, 0, p))
+                socket.getOutputStream().write(encodePacket(Protocol.T_ERROR, 0, 0, errorPayload(code, msg)))
             } catch (_: IOException) {}
+        }
+
+        private fun errorPayload(code: String, msg: String): ByteArray =
+            JSONObject().put("code", code).put("message", msg).toString().toByteArray(Charsets.UTF_8)
+
+        /** Chiusura voluta dalla TV: senza avviso il sender la scambia per rete persa e si ricollega da solo. */
+        fun dismiss(reason: String) {
+            send(Protocol.T_ERROR, 0, 0, errorPayload("closed", "trasmissione chiusa dal televisore"))
+            // Chiudendo subito, il reset della connessione puo' arrivare al sender prima che legga l'avviso.
+            Thread.sleep(DISMISS_LINGER_MS)
+            close(reason)
         }
 
         private fun readLoop() {

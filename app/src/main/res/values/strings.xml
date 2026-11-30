@@ -26,6 +26,7 @@
     <string name="tile_apple_hint">Duplica schermo</string>
     <string name="tile_cast">Google Cast</string>
     <string name="tile_cast_hint">Link video</string>
+    <string name="qr_public_source">scaricala da Internet</string>
     <string name="qr_hint">inquadrami!</string>
     <string name="connected_title">Collegato!</string>
     <string name="connected_hint">INDIETRO sul telecomando per scollegare</string>

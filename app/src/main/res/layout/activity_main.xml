@@ -343,7 +343,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <TextView
+    <TableLayout
         android:id="@+id/stats"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -351,9 +351,6 @@
         android:layout_marginStart="48dp"
         android:layout_marginBottom="140dp"
         android:background="@drawable/bg_stats"
-        android:fontFamily="monospace"
         android:padding="14dp"
-        android:textColor="@color/success"
-        android:textSize="14sp"
         android:visibility="gone" />
 </FrameLayout>

@@ -1,3 +1,5 @@
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import java.util.Properties
 
 plugins {
@@ -30,8 +32,10 @@ android {
         // targetSdk 34 = Fire OS 14 (Android 14). NON portarlo a 37+ senza gestire ACCESS_LOCAL_NETWORK
         // (Android 17: NsdManager e socket LAN bloccati per default). Vedi docs/COMPATIBILITA.md.
         targetSdk = 34
-        versionCode = 6
-        versionName = "0.5.0-rc1"
+        versionCode = 7
+        versionName = "0.5.0-rc2"
+        // Distingue sulla TV due compilazioni con lo stesso numero di versione.
+        buildConfigField("String", "BUILT_AT", "\"${LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM HH:mm"))}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         if (enableAirPlay) {
             ndk {
@@ -74,6 +78,10 @@ android {
         disable.add("OldTargetApi")
         xmlReport = true
         htmlReport = true
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     testOptions {

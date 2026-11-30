@@ -412,8 +412,10 @@ class CastService : Service() {
         videoCodec = c           // il thread video passa al nuovo encoder (SPS/PPS nuovi sul primo IDR)
         capW = w
         capH = h
-        vd.resize(w, h, dm.densityDpi)
+        // Prima la superficie, poi le misure: e' il ridimensionamento a far ricalcolare ad Android il riquadro copiato.
+        // Nell'ordine inverso puo' usare la vecchia superficie e lasciare l'immagine rimpicciolita e decentrata.
         vd.surface = surface
+        vd.resize(w, h, dm.densityDpi)
         try { old?.stop() } catch (_: Exception) {}
         try { old?.release() } catch (_: Exception) {}
         Log.i(TAG, "rotazione: risoluzione ${w}x$h")

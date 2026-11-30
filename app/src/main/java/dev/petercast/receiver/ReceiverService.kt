@@ -30,6 +30,7 @@ import dev.petercast.receiver.net.Hello
 import dev.petercast.receiver.net.Packet
 import dev.petercast.receiver.net.PairingManager
 import dev.petercast.receiver.net.Protocol
+import dev.petercast.receiver.net.SenderDownloadServer
 import dev.petercast.receiver.net.StreamServer
 import dev.petercast.receiver.util.NetUtils
 import dev.petercast.receiver.util.Stats
@@ -68,7 +69,6 @@ class ReceiverService : Service(), StreamServer.Listener {
 
     interface StatusListener {
         fun onStatus(status: Status)
-        fun onVideoSize(width: Int, height: Int)
     }
 
     inner class LocalBinder : Binder() {
@@ -117,7 +117,7 @@ class ReceiverService : Service(), StreamServer.Listener {
         video = VideoPipeline(
             clock, stats,
             requestKeyframe = { server.current?.requestKeyframe() },
-            onVideoSize = { w, h -> main.post { statusListener?.onVideoSize(w, h) } },
+            onVideoSize = { w, h -> main.post { showVideoSize(w, h) } },
         )
         audio = AudioPipeline(clock, stats)
         nsd = NsdAdvertiser(this)
@@ -187,7 +187,9 @@ class ReceiverService : Service(), StreamServer.Listener {
             return
         }
         val ip = NetUtils.primaryIpv4()
-        val url = if (ip != null && download.start()) "http://$ip:${dev.petercast.receiver.net.SenderDownloadServer.DEFAULT_PORT}/" else null
+        // start() va chiamato anche senza Sender incluso: il server espone pure lo stato del Debug ADB.
+        val servedByTv = ip != null && download.start()
+        val url = if (servedByTv) "http://$ip:${SenderDownloadServer.DEFAULT_PORT}/" else SenderDownloadServer.PUBLIC_URL
         publish(status.copy(state = State.ADVERTISING, ip = ip, peer = null, message = "Pubblicazione mDNS…", downloadUrl = url))
         startCast()
         startAirPlay()
@@ -359,7 +361,7 @@ class ReceiverService : Service(), StreamServer.Listener {
         }
 
         override fun onAirPlayVideoSize(width: Int, height: Int) {
-            if (width > 0 && height > 0) main.post { publish(status.copy(videoWidth = width, videoHeight = height)) }
+            if (width > 0 && height > 0) main.post { showVideoSize(width, height) }
         }
 
         override fun onAirPlayStopped() = endAirPlay()
@@ -449,9 +451,7 @@ class ReceiverService : Service(), StreamServer.Listener {
             castServer.onPlayerState(state, idleReason)
             if (state == "IDLE") main.post { endCastPlayback() }
         }
-        override fun onVideoSize(width: Int, height: Int) {
-            statusListener?.onVideoSize(width, height)
-        }
+        override fun onVideoSize(width: Int, height: Int) = showVideoSize(width, height)
     }
 
     /** Solo sender in rete locale: indirizzi privati RFC 1918, ULA/link-local IPv6, loopback (adb forward). */
@@ -490,6 +490,9 @@ class ReceiverService : Service(), StreamServer.Listener {
     }
 
     // ---------- helper ----------
+
+    /** Main thread. Le misure vanno tenute nello stato: ogni suo aggiornamento le riapplica allo schermo. */
+    private fun showVideoSize(width: Int, height: Int) = publish(status.copy(videoWidth = width, videoHeight = height))
 
     private fun publish(s: Status) {
         status = s

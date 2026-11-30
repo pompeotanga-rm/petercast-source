@@ -24,11 +24,14 @@ Ogni pacchetto ha un header di 16 byte, big-endian, seguito dal payload:
 | `0x05 BYE` | S→R | vuoto |
 | `0x81 HELLO_ACK` | R→S | JSON `{"name","proto":1,"id"?,"token"?}`: `id` = identificativo stabile del ricevitore; `token` (64 hex) solo dopo un PIN corretto |
 | `0x82 REQ_KEYFRAME` | R→S | vuoto: il sender dovrebbe emettere un IDR il prima possibile |
+| `0x83 ERROR` | R→S | JSON `{"code","message"}`: il ricevitore sta per chiudere, il sender si ferma (codici `auth`, `rate_limited`, `bad_hello`, `closed`) |
 | `0x84 PONG` | R→S | eco del payload PING (per il calcolo dell'RTT) |
 
 ## Regole di sessione
 - Una sola sessione attiva: una nuova connessione **sostituisce** quella corrente.
 - Se il ricevitore non riceve dati per **6 s**, chiude la sessione.
+- Se la chiusura è voluta (tasto Indietro, AirPlay o Cast che prendono lo schermo, revoca), il ricevitore invia
+  prima `ERROR {"code":"closed"}`: senza, il sender considera la rete persa e si ricollega.
 - HELLO non valido o `proto` diverso da 1 → chiusura immediata.
 - Il ricevitore costruisce `csd-0` AAC dal campo `sampleRate`/`channels` (AudioSpecificConfig LC).
 
